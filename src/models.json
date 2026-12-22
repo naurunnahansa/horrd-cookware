@@ -7,14 +7,16 @@
     "bytes": 4207448,
     "dimensions": [
       333.2,
-      260.0,
+      260,
       154.6
     ],
     "triangles": 21542,
     "parts": {
       "Lift_lid": 0.11
     },
-    "control": "Lift lid"
+    "control": "Lift lid",
+    "previewBytes": 934048,
+    "previewSha256": "fca5092de0475170a044c026483421bce4d5134abcd24c7446aadedec030a300"
   },
   {
     "title": "Mixing bowls",
@@ -32,7 +34,9 @@
       "Oat_mixing_bowl": 0.105,
       "Sage_mixing_bowl": 0.202
     },
-    "control": "Separate bowls"
+    "control": "Separate bowls",
+    "previewBytes": 2070532,
+    "previewSha256": "06935cbb1e4b9943464a99ceb5e9822e4bf518dba24dcc68bedd10d3f2bc191b"
   },
   {
     "title": "Tagine",
@@ -49,6 +53,8 @@
     "parts": {
       "Lift_cover": 0.126
     },
-    "control": "Lift cover"
+    "control": "Lift cover",
+    "previewBytes": 925740,
+    "previewSha256": "db3005bc0a641b3c5eb3db46ae0d92069eb203c2c0841606d592fe37390bd0af"
   }
 ]

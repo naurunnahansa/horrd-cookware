@@ -1,6 +1,6 @@
 # Cookware in Three.js and Blender
 
-Try three CC0 kitchen props at real scale. Lift the Dutch oven lid, separate nested bowls or take the cover off a tagine. The viewer and a Blender scene script use the same GLBs. They work locally without an API key, account or external textures.
+Try three CC0 kitchen props at real scale. Lift the Dutch oven lid, separate nested bowls or take the cover off a tagine. The viewer and Blender scene use the same geometry. The browser previews use lighter textures. They work locally without an API key, account or external textures.
 
 [**Open the interactive studio**](https://horrd.com/packs/cc0-cookware/studio/) · [Browse all 20 models and editable sources](https://horrd.com/packs/cc0-cookware/)
 
@@ -29,7 +29,7 @@ npm test
 npm run dev
 ```
 
-Open the local address shown by Vite. Select a piece, drag to orbit, scroll or pinch to zoom, and try the slider. The page loads Three.js and the chosen GLB on demand. To deploy a copy under a subdirectory, run `npm run build` and serve the resulting `dist/` folder.
+Open the local address shown by Vite. Select a piece, drag to orbit, scroll or pinch to zoom, and try the slider. The page loads Three.js and the chosen preview on demand. Preview GLBs in `public/previews/` use JPEG textures up to 512 pixels across, with the same mesh and moving parts. The download buttons and Blender example use the full textures in `public/models/`. To deploy a copy under a subdirectory, run `npm run build` and serve the resulting `dist/` folder.
 
 | Example and editable Blender source | Size in mm (W × D × H) | Triangles | GLB |
 | --- | --- | ---: | ---: |

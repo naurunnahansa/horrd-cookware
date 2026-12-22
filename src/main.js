@@ -9,7 +9,7 @@ const source = get('source')
 const list = get('list')
 const original = [save.href, save.textContent, source.href, source.textContent, get('size').textContent, get('status').textContent]
 const url = (info, ext) => './models/' + info.slug + '.' + ext
-const megabytes = info => (info.bytes / 1e6).toFixed(1) + ' MB'
+const megabytes = bytes => (bytes / 1e6).toFixed(1) + ' MB'
 let viewer
 let request = 0
 
@@ -34,7 +34,7 @@ async function choose(info, button) {
   button.setAttribute('aria-pressed', 'true')
   save.href = url(info, 'glb')
   save.download = info.slug + '.glb'
-  save.textContent = 'Download GLB · ' + megabytes(info)
+  save.textContent = 'Download GLB · ' + megabytes(info.bytes)
   source.href = info.source
   source.textContent = 'Editable Blender source ↗'
   get('size').textContent = info.dimensions.map(Math.round).join(' × ') + ' mm · W × D × H'
@@ -45,7 +45,13 @@ async function choose(info, button) {
     if (ticket !== request) return
     viewer ??= createViewer(viewport)
     viewport.classList.add('active')
-    if (!await viewer.load(info, save.href) || ticket !== request) return
+    const showProgress = event => {
+      if (ticket !== request || !event.lengthComputable) return
+      const percent = Math.round(100 * event.loaded / event.total)
+      get('status').textContent = 'Loading ' + info.title.toLowerCase() + ' · ' + percent + '%'
+    }
+    const preview = './previews/' + info.slug + '.glb'
+    if (!await viewer.load(info, preview, showProgress) || ticket !== request) return
     get('poster').hidden = true
     get('tools').hidden = get('adjust').hidden = false
     get('status').textContent = 'Drag to turn · Scroll or pinch to zoom'
@@ -68,7 +74,7 @@ for (const model of models) {
   const title = document.createElement('b')
   const facts = document.createElement('span')
   title.textContent = model.title
-  facts.textContent = model.triangles.toLocaleString('en-US') + ' tris · ' + megabytes(model)
+  facts.textContent = model.triangles.toLocaleString('en-US') + ' tris · ' + megabytes(model.previewBytes) + ' preview'
   text.append(title, facts)
   button.append(image, text)
   button.setAttribute('aria-pressed', 'false')

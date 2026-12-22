@@ -15,6 +15,20 @@ for (const info of models) {
     assert.equal(createHash('sha256').update(data).digest('hex'), info.sha256)
     const gltf = JSON.parse(data.toString('utf8', 20, 20 + data.readUInt32LE(12)))
     for (const entry of [...gltf.buffers, ...gltf.images]) assert.equal(entry.uri, undefined)
+    const preview = readFileSync('public/previews/' + info.slug + '.glb')
+    assert.equal(preview.length, info.previewBytes)
+    assert.ok(preview.length < data.length / 2)
+    assert.equal(createHash('sha256').update(preview).digest('hex'), info.previewSha256)
+    const compact = JSON.parse(preview.toString('utf8', 20, 20 + preview.readUInt32LE(12)))
+    for (const key of ['nodes', 'materials', 'meshes', 'accessors']) assert.deepEqual(compact[key], gltf[key])
+    const bytesOf = (buffer, view) => {
+      const start = 28 + buffer.readUInt32LE(12) + (view.byteOffset || 0)
+      return buffer.subarray(start, start + view.byteLength)
+    }
+    for (const accessor of gltf.accessors) {
+      const ix = accessor.bufferView
+      assert.deepEqual(bytesOf(preview, compact.bufferViews[ix]), bytesOf(data, gltf.bufferViews[ix]))
+    }
     let count = 0
     const scene = new Object3D()
     for (const node of gltf.nodes) {

@@ -98,10 +98,10 @@ export function createViewer(viewport) {
     controls.update()
     draw()
   }
-  async function load(info, url) {
+  async function load(info, url, onProgress) {
     clear()
     const ticket = generation
-    const { scene: group } = await loader.loadAsync(url)
+    const { scene: group } = await loader.loadAsync(url, onProgress)
     if (ticket !== generation) {
       dispose(group)
       return false
