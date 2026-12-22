@@ -17,6 +17,10 @@ Both editions contain the same cookware designs. Each ZIP includes one GLB and o
 
 [Verify either ZIP](https://github.com/naurunnahansa/horrd-cookware/releases/download/v1.0.0/SHA256SUMS.txt) with `shasum -a 256 filename.zip`. GitHub's automatic source archives contain the three examples below. The full editions are separate release assets.
 
+![Twenty kitchen models, from the Dutch oven to the tagine, rendered in Blender](docs/horrd-cookware-grid.jpg)
+
+Each item is framed independently. Read the manifest for actual dimensions or [render this comparison yourself](#render-the-full-set).
+
 ## Run the Three.js example
 
 With Node 22.13+ and npm, run these commands in a fresh terminal.
@@ -67,6 +71,17 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
 ```
 
 On macOS you can replace `blender` with `/Applications/Blender.app/Contents/MacOS/Blender`. Use `--width 960 --samples 8` for a quick preview. Open the resulting file to adjust the materials, sunlight and camera. To edit only one piece, import its GLB via **File → Import → glTF 2.0**.
+
+## Render the full set
+
+Download one of the two ZIPs above into the repository root and leave it zipped. This [Blender script](studio/contact_sheet.py) checks the release digest before importing the 20 GLBs. It uses a single orthographic camera, three area lights and two dark side panels to give stainless steel a visible edge.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
+  --python studio/contact_sheet.py -- horrd-cookware-realtime.zip cookware.jpg
+```
+
+Use a fresh output filename. Add `--proof` at the end for a 600 × 400 test. For a closer look at the geometry, run the same command with `horrd-cookware-detail.zip` and a different output name. The downloaded GLBs retain their original scale.
 
 ## Verification and license
 
