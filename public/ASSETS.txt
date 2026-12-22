@@ -1,0 +1,11 @@
+Horrd Cookware • Three real-time models and images
+SPDX-License-Identifier: CC0-1.0
+
+The creator dedicates the original content of this edition to the public domain under Creative Commons CC0 1.0 Universal, to the extent permitted by law. This covers the asset geometry, GLB, Blender scene, procedural textures, original generation and validation scripts, documentation and studio render. Attribution is appreciated but not required.
+
+https://creativecommons.org/publicdomain/zero/1.0/
+https://creativecommons.org/publicdomain/zero/1.0/legalcode.en
+
+External software dependencies retain their own terms. No third-party scans or software binaries are distributed here.
+
+Collection https://horrd.com/packs/cc0-cookware/
