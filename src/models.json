@@ -1,0 +1,54 @@
+[
+  {
+    "title": "Dutch oven",
+    "slug": "dutch-oven",
+    "source": "https://horrd.com/asset/universal-home-361-collection9-cc0",
+    "sha256": "029f8ae8c5487253e16b8a7723847d183027e9d4096e4d5908b4dd7766bf8bba",
+    "bytes": 4207448,
+    "dimensions": [
+      333.2,
+      260.0,
+      154.6
+    ],
+    "triangles": 21542,
+    "parts": {
+      "Lift_lid": 0.11
+    },
+    "control": "Lift lid"
+  },
+  {
+    "title": "Mixing bowls",
+    "slug": "mixing-bowl-nest",
+    "source": "https://horrd.com/asset/universal-home-371-collection9-cc0",
+    "sha256": "db7ac05e37aedd1ef518bd087734aae443322d4fe51dedd20d4bfe7fef4cdea1",
+    "bytes": 6637340,
+    "dimensions": [
+      304.18,
+      260.04,
+      122.92
+    ],
+    "triangles": 59866,
+    "parts": {
+      "Oat_mixing_bowl": 0.105,
+      "Sage_mixing_bowl": 0.202
+    },
+    "control": "Separate bowls"
+  },
+  {
+    "title": "Tagine",
+    "slug": "tagine",
+    "source": "https://horrd.com/asset/universal-home-380-collection9-cc0",
+    "sha256": "2fa8bbff96da4b258dd35c6bbf8109e505aefdd7bad7da8ad2cb64c93f64fa73",
+    "bytes": 9985604,
+    "dimensions": [
+      361.92,
+      300.06,
+      234.08
+    ],
+    "triangles": 18471,
+    "parts": {
+      "Lift_cover": 0.126
+    },
+    "control": "Lift cover"
+  }
+]

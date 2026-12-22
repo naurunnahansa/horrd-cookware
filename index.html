@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fbfaf6">
+    <title>Cookware in Three.js · Free interactive GLB example by Horrd</title>
+    <meta name="description" content="Turn a Dutch oven, lift a tagine lid or separate nested bowls in Three.js. Download the CC0 models and rebuild the same scene in Blender.">
+    <link rel="canonical" href="https://horrd.com/packs/cc0-cookware/studio/">
+    <meta property="og:image" content="https://horrd.com/packs/cc0-cookware/studio/still-life.webp">
+    <meta property="og:title" content="The cookware studio · Free Three.js and Blender example">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./src/style.css">
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="https://horrd.com/">horrd</a>
+      <a class="back" href="https://horrd.com/packs/cc0-cookware/">← All 20 models</a>
+      <a class="repo" href="https://github.com/naurunnahansa/horrd-cookware">Source on GitHub ↗</a>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>The cookware studio</h1>
+        <p>Three real-scale models. Pick one to rotate it, take it apart or inspect the mesh.</p>
+      </div>
+      <section aria-label="Cookware viewer" class="viewer">
+        <div class="stage">
+          <div id="viewport">
+            <img id="poster" fetchpriority="high" src="./still-life.webp" alt="A glazed olive Dutch oven, terracotta tagine and nested bowls on a limestone worktop" width="1920" height="1080">
+            <div id="tools" hidden>
+              <button id="wire" aria-pressed="false">Wireframe</button>
+              <button id="reset">Reset view</button>
+              <button id="close">Still life</button>
+            </div>
+          </div>
+          <div id="bar">
+            <span id="status" aria-live="polite">Blender Cycles · All three models at 1:1 scale</span>
+            <label id="adjust" hidden><span id="part"></span>
+              <input id="lift" type="range" value="0" min="0" max="100" step="1">
+            </label>
+          </div>
+        </div>
+        <aside>
+          <h2>Inspect in 3D</h2>
+          <div id="list">
+            <a href="https://horrd.com/asset/universal-home-361-collection9-cc0">Dutch oven</a>
+            <a href="https://horrd.com/asset/universal-home-371-collection9-cc0">Mixing bowls</a>
+            <a href="https://horrd.com/asset/universal-home-380-collection9-cc0">Tagine</a>
+          </div>
+          <div id="foot">
+            <span id="size">Choose a model to load its GLB.</span>
+            <a id="save" class="cta" href="https://horrd.com/packs/cc0-cookware/">Get the full collection ↗</a>
+            <a id="source" href="https://horrd.com/packs/cc0-cookware/#downloads">Blender source &amp; files ↗</a>
+          </div>
+        </aside>
+      </section>
+      <section class="guide" aria-labelledby="recipe">
+        <div>
+          <small>THREE.JS</small>
+          <h2 id="recipe">Lift the whole lid</h2>
+          <p>The knob, dome and bolt share one parent in the Dutch oven GLB. Move that parent 11 cm along the Y axis to open it. Keep a copy of its original height so you can close it exactly.</p>
+          <pre><code>const lid = gltf.scene.getObjectByName('Lift_lid')
+const closed = lid.position.y
+
+function setLid(fraction) {
+  lid.position.y = closed + 0.11 * fraction
+}</code></pre>
+          <a href="https://github.com/naurunnahansa/horrd-cookware/blob/main/src/viewer.js">Read the complete viewer code ↗</a>
+        </div>
+        <div>
+          <small>BLENDER</small>
+          <h2>Recreate the still life</h2>
+          <p>Download the example repository. In its root folder, run this command with Blender 5.3 on your path. The included script imports the GLBs, seats each piece on the worktop and sets up the tiles, sunlight and camera.</p>
+          <pre><code>blender -b --factory-startup --disable-autoexec \
+  --python studio/still_life.py -- \
+  --blend kitchen.blend --out kitchen.png</code></pre>
+          <a href="https://github.com/naurunnahansa/horrd-cookware/blob/main/studio/still_life.py">Read the Blender scene script ↗</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>AI-assisted production · <a href="./ASSETS.txt">CC0 models and images</a></span>
+      <a href="./THREE-LICENSE.txt">Three.js license</a>
+      <a href="https://horrd.com/developers/">Search assets with an agent ↗</a>
+    </footer>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

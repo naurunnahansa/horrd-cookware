@@ -1,0 +1,77 @@
+# Cookware in Three.js and Blender
+
+Try three CC0 kitchen props at real scale. Lift the Dutch oven lid, separate nested bowls or take the cover off a tagine. The viewer and a Blender scene script use the same GLBs. They work locally without an API key, account or external textures.
+
+[**Open the interactive studio**](https://horrd.com/packs/cc0-cookware/studio/) · [Browse all 20 models and editable sources](https://horrd.com/packs/cc0-cookware/)
+
+![Blender Cycles still life with a ceramic bowl set, tagine and green Dutch oven](public/still-life.webp)
+
+## Download the 20-model set
+
+Both editions contain the same cookware designs. Each ZIP includes one GLB and one preview per design, a CC0 notice and a manifest with dimensions in millimetres, byte sizes and SHA-256 hashes. Pick either edition.
+
+| Edition | Download | Total triangles | Suggested use |
+| --- | ---: | ---: | --- |
+| [Real-time](https://github.com/naurunnahansa/horrd-cookware/releases/download/v1.0.0/horrd-cookware-realtime.zip) | 68.4 MB | 527,748 | Interactive scenes and browser previews |
+| [Detail](https://github.com/naurunnahansa/horrd-cookware/releases/download/v1.0.0/horrd-cookware-detail.zip) | 85.8 MB | 1,234,162 | Close-ups and still renders |
+
+[Verify either ZIP](https://github.com/naurunnahansa/horrd-cookware/releases/download/v1.0.0/SHA256SUMS.txt) with `shasum -a 256 filename.zip`. GitHub's automatic source archives contain the three examples below. The full editions are separate release assets.
+
+## Run the Three.js example
+
+With Node 22.13+ and npm, run these commands in a fresh terminal.
+
+```sh
+git clone https://github.com/naurunnahansa/horrd-cookware.git
+cd horrd-cookware
+npm ci
+npm test
+npm run dev
+```
+
+Open the local address shown by Vite. Select a piece, drag to orbit, scroll or pinch to zoom, and try the slider. The page loads Three.js and the chosen GLB on demand. To deploy a copy under a subdirectory, run `npm run build` and serve the resulting `dist/` folder.
+
+| Example and editable Blender source | Size in mm (W × D × H) | Triangles | GLB |
+| --- | --- | ---: | ---: |
+| [Dutch oven](https://horrd.com/asset/universal-home-361-collection9-cc0) | 333 × 260 × 155 | 21,542 | 4.2 MB |
+| [Mixing bowls](https://horrd.com/asset/universal-home-371-collection9-cc0) | 304 × 260 × 123 | 59,866 | 6.6 MB |
+| [Tagine](https://horrd.com/asset/universal-home-380-collection9-cc0) | 362 × 300 × 234 | 18,471 | 10.0 MB |
+
+### Move a lid without separating its hardware
+
+The Dutch oven groups its dome, bolt and knob under one parent. Three.js changes spaces in glTF node names to underscores. For example, `Lift lid` becomes `Lift_lid`. Save the closed height once and add the lift distance in metres.
+
+```js
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+
+const { scene: oven } = await new GLTFLoader().loadAsync('./models/dutch-oven.glb')
+const lid = oven.getObjectByName('Lift_lid')
+const closed = lid.position.y
+
+function setLid(fraction) {
+  lid.position.y = closed + 0.11 * fraction
+}
+setLid(0.5) // raise the assembly 55 mm
+```
+
+[The viewer](src/viewer.js) also computes a bounding box, places the lowest vertex on the floor and frames the object without scaling it. [The lift helper](src/model-utils.js) accepts multiple travel distances for nested designs. Try changing the bowl offsets in [models.json](src/models.json).
+
+## Rebuild the Blender still life
+
+Start from the repository root with Blender 5.3 on your path. Choose unused output filenames. The script starts in a separate background process, imports only the bundled example meshes and builds the set and lights with Blender primitives.
+
+```sh
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 \
+  --python studio/still_life.py -- \
+  --blend kitchen.blend --out kitchen.png --width 1920 --samples 64
+```
+
+On macOS you can replace `blender` with `/Applications/Blender.app/Contents/MacOS/Blender`. Use `--width 960 --samples 8` for a quick preview. Open the resulting file to adjust the materials, sunlight and camera. To edit only one piece, import its GLB via **File → Import → glTF 2.0**.
+
+## Verification and license
+
+The 40 release files passed the Khronos glTF Validator with no errors or warnings and were imported in Blender 5.3.1. Five copies needed corrections to zero-length tangent vectors. Their manifests record each correction and the original digest. No positions or triangle counts changed.
+
+Horrd produced the models with an AI-assisted workflow. The [models and renders are CC0 1.0](public/ASSETS.txt). Use them in personal and commercial projects without attribution. Optional credit is [Horrd](https://horrd.com/packs/cc0-cookware/).
+
+The example code is [MIT licensed](LICENSE). Three.js retains its [own license](public/THREE-LICENSE.txt). The public asset search API has [separate usage limits](https://horrd.com/developers/). The examples here use local files.
