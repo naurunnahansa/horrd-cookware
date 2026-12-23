@@ -6,7 +6,15 @@ Try three CC0 kitchen props at real scale. Lift the Dutch oven lid, separate nes
 
 ![Blender Cycles still life with a ceramic bowl set, tagine and green Dutch oven](public/still-life.webp)
 
-## Download the 20-model set
+## Blender Asset Browser library
+
+[Download all 20 collection assets](https://github.com/naurunnahansa/horrd-cookware/releases/download/v1.1.0/horrd-cookware-blender.zip) · [Installation and editing](docs/library.md)
+
+Drag a pot, pan or baking tray into a Blender scene at real scale. The three catalogs use the detail GLBs with packed textures and individual previews. Open the included scene for a lit overview. Tested in Blender 5.3.1. The [individual source files](https://horrd.com/packs/cc0-cookware/) retain the original modeling projects.
+
+![All twenty cookware models arranged on a counter](docs/library.png)
+
+## Download the GLB editions
 
 Both editions contain the same cookware designs. Each ZIP includes one GLB and one preview per design, a CC0 notice and a manifest with dimensions in millimetres, byte sizes and SHA-256 hashes. Pick either edition.
 
