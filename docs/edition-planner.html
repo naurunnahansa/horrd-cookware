@@ -23,7 +23,7 @@ h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.045em;line-height:1.15}h2{fon
 <body>
 <a href="https://horrd.com/packs/cc0-cookware/">Horrd · 20 CC0 kitchen props</a>
 <h1>Cookware GLB edition planner</h1>
-<p>Pick the files for your scene, then open the file list below. Extract the <a href="https://github.com/naurunnahansa/horrd-cookware/releases/tag/v1.0.0">v1.0.0 ZIPs</a> into separate folders. The filenames match across editions.</p>
+<p>Pick the files for your scene, then open the file list below. For manual selection, extract the <a href="https://github.com/naurunnahansa/horrd-cookware/releases/tag/v1.0.0">v1.0.0 ZIPs</a> into separate folders. The filenames match across editions.</p>
 <h2 id="texture-budget">Which GLBs save texture memory?</h2>
 <p>Try a mixed kitchen. Use the real-time wok, sheet pan and roaster with the other 17 models at full detail. Estimated texture memory drops from 295.00 to 220.33 MiB. The other 17 swaps reduce geometry and file size but keep the same image dimensions.</p>
 <div id="compare-editions" hidden>
@@ -31,6 +31,9 @@ h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.045em;line-height:1.15}h2{fon
 <output aria-live="polite" aria-atomic="true"><span>Models<b></b></span><span>GLB files<b></b></span><span>Triangles<b></b></span><span>Textures<b></b></span></output>
 <details><summary>Choose individual models</summary><div class="choices"></div></details>
 <details><summary>Files to take from each ZIP</summary><pre></pre></details>
+<details><summary>Editable Blender sources for selected models</summary><ul id="sources"></ul></details>
+<p><button id="save-plan">Save selection as JSON</button></p>
+<p class="fine">This saves a list of files. To extract them from your ZIPs, follow the <a href="https://github.com/naurunnahansa/horrd-cookware#extract-selected-glb-models-from-the-cookware-zips">offline extraction guide</a>. No files are uploaded.</p>
 </div>
 <script>
 // v1.0.0 release files. Values are GLB bytes, triangles and RGBA8 bytes with full mipmaps.
@@ -77,6 +80,28 @@ function selection(choices){
 }
 
 
+const sourcePages={
+  "models/dutch-oven.glb": "https://horrd.com/asset/universal-home-361-collection9-cc0",
+  "models/cast-iron-skillet.glb": "https://horrd.com/asset/universal-home-362-collection9-cc0",
+  "models/steel-saucepan.glb": "https://horrd.com/asset/universal-home-363-collection9-cc0",
+  "models/stock-pot.glb": "https://horrd.com/asset/universal-home-364-collection9-cc0",
+  "models/copper-saute-pan.glb": "https://horrd.com/asset/universal-home-365-collection9-cc0",
+  "models/wok.glb": "https://horrd.com/asset/universal-home-366-collection9-cc0",
+  "models/griddle.glb": "https://horrd.com/asset/universal-home-367-collection9-cc0",
+  "models/roaster.glb": "https://horrd.com/asset/universal-home-368-collection9-cc0",
+  "models/steamer-basket.glb": "https://horrd.com/asset/universal-home-369-collection9-cc0",
+  "models/colander.glb": "https://horrd.com/asset/universal-home-370-collection9-cc0",
+  "models/mixing-bowl-nest.glb": "https://horrd.com/asset/universal-home-371-collection9-cc0",
+  "models/glass-baking-dish.glb": "https://horrd.com/asset/universal-home-372-collection9-cc0",
+  "models/pie-dish.glb": "https://horrd.com/asset/universal-home-373-collection9-cc0",
+  "models/loaf-tin.glb": "https://horrd.com/asset/universal-home-374-collection9-cc0",
+  "models/muffin-tray.glb": "https://horrd.com/asset/universal-home-375-collection9-cc0",
+  "models/sheet-pan.glb": "https://horrd.com/asset/universal-home-376-collection9-cc0",
+  "models/cake-tin.glb": "https://horrd.com/asset/universal-home-377-collection9-cc0",
+  "models/cooling-rack.glb": "https://horrd.com/asset/universal-home-378-collection9-cc0",
+  "models/splatter-guard.glb": "https://horrd.com/asset/universal-home-379-collection9-cc0",
+  "models/tagine.glb": "https://horrd.com/asset/universal-home-380-collection9-cc0"
+}
 const panel=document.querySelector('#compare-editions')
 const list=panel.querySelector('.choices')
 const presets=panel.querySelectorAll('button[data-mode]')
@@ -100,6 +125,15 @@ function update(){
   }
   const stats=[files.length+' / 20',mib(bytes),triangles.toLocaleString('en-US'),mib(textures)]
   panel.querySelectorAll('output b').forEach((b,i)=>b.textContent=stats[i])
+  panel.querySelector('#save-plan').disabled=!files.length
+  panel.querySelector('#sources').replaceChildren(...files.map(({file})=>{
+    const item=document.createElement('li')
+    const a=document.createElement('a')
+    a.href=sourcePages[file]
+    a.textContent=models.find(m=>m.file===file).name
+    item.append(a)
+    return item
+  }))
   const lines=[]
   for(const [edition,title] of [['realtime','Real-time'],['detail','Detail']]){
     const names=files.filter(f=>f.edition===edition).map(f=>f.file)
@@ -111,6 +145,16 @@ function choose(mode){
   preset(mode).forEach((v,i)=>controls[i].value=v)
   update()
 }
+panel.querySelector('#save-plan').addEventListener('click',()=>{
+  const {files}=selection(controls.map(c=>c.value))
+  if(!files.length)return
+  const json=JSON.stringify({pack:'horrd-cookware-v1.0.0',files},null,2)
+  const link=document.createElement('a')
+  link.href=URL.createObjectURL(new Blob([json],{type:'application/json'}))
+  link.download='cookware-plan.json'
+  link.click()
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+})
 list.addEventListener('change',update)
 for(const button of presets)button.addEventListener('click',()=>choose(button.dataset.mode))
 choose('mixed')

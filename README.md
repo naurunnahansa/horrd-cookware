@@ -35,6 +35,20 @@ Both editions contain the same cookware designs. Each ZIP includes one GLB and o
 
 Each item is framed independently. Read the manifest for actual dimensions or [render this comparison yourself](#render-the-full-set).
 
+## Extract selected GLB models from the cookware ZIPs
+
+The two editions use identical filenames. To combine them without overwriting a model, use the [offline planner](docs/edition-planner.html) and [extract.py](docs/extract.py) with Python 3.9 or newer. Download both files with GitHub’s **Download raw file** button.
+
+1. Open the HTML file locally. Choose **Clear**, set the Dutch oven to **Detail** and the cast iron skillet to **Real-time**, then click **Save selection as JSON**.
+2. Put the JSON, Python script and both original [v1.0.0 ZIPs](https://github.com/naurunnahansa/horrd-cookware/releases/tag/v1.0.0) in one folder. For a single edition you only need its ZIP.
+3. In that folder run the following command. Use a new output folder each time.
+
+```sh
+python3 extract.py cookware-plan.json . kitchen
+```
+
+This example writes two GLBs totaling 10,885,212 bytes and 82,860 triangles, the CC0 notice and a record of each file’s edition. The script checks the archive hashes before writing any models. If you need an editable Blender project instead, open the [individual cookware listings](https://horrd.com/packs/cc0-cookware/).
+
 ## Run the Three.js example
 
 With Node 22.13+ and npm, run these commands in a fresh terminal.
