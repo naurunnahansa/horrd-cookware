@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob:">
+<title>GLB texture memory calculator · Horrd</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:880px;padding:5vh 5vw;background:#faf8f2;color:#20342b;font:16px/1.55 system-ui}h1{font-size:clamp(32px,6vw,52px);line-height:1.06;letter-spacing:-.05em;margin:16px 0}header{letter-spacing:.14em;font:bold 13px monospace;color:#9b421e}
+input{max-width:100%}input::file-selector-button{border:0;background:#204734;color:white;padding:12px 16px;border-radius:6px;cursor:pointer}label{display:block;margin:16px 0}section{background:#e4eddf;border-radius:12px;padding:18px}output{display:block;font-weight:600;font-variant-numeric:tabular-nums}details{padding:12px 0;border-bottom:1px solid #c9cfc5;overflow-wrap:anywhere}summary{cursor:pointer}small{display:block;color:#45594f;margin:16px 0}a{color:#874018}p{max-width:65ch}li{font-variant-numeric:tabular-nums}
+</style>
+<header>HORRD / MODEL TOOLS</header>
+<h1>GLB texture memory</h1>
+<p>Select local GLB files to compare their file sizes with the estimated memory for their embedded PNG and JPEG images. Files stay in this tab.</p>
+<section>
+<input type="file" multiple accept=".glb" aria-label="Choose GLB files">
+<label><input type="checkbox" checked> Include a full mipmap chain</label>
+<output aria-live="polite">Choose one or more files to start.</output>
+</section>
+<div id="results"></div>
+<small>Each image entry counts once at four bytes per pixel (RGBA8). Actual allocations depend on the renderer, texture sharing and compression. Geometry and other GPU resources are excluded. Select a filename for image dimensions.</small>
+<a href="https://horrd.com/packs/cc0-cookware/" rel="noreferrer">Explore the CC0 cookware models ↗</a>
+<script>
+const picker=document.querySelector('[type=file]'),mips=document.querySelector('[type=checkbox]')
+const output=document.querySelector('output'),results=document.querySelector('#results')
+const size=n=>(n/1048576).toFixed(2)+' MiB'
+function rgba([w,h],chain){
+ let bytes=0
+ while(true){
+  bytes+=w*h*4
+  if(!chain||(w===1&&h===1))return bytes
+  w=Math.max(1,Math.floor(w/2))
+  h=Math.max(1,Math.floor(h/2))
+ }
+}
+async function inspect(file){
+ const header=new DataView(await file.slice(0,20).arrayBuffer())
+ const u=i=>header.getUint32(i,true)
+ if(u(0)!==0x46546c67||u(4)!==2||u(8)!==file.size||u(16)!==0x4e4f534a||u(12)>16777216)throw Error('Expected GLB 2.0 with up to 16 MiB of JSON')
+ const end=20+u(12), data=JSON.parse(await file.slice(20,end).text())
+ const images=[]
+ if(!data.images?.length)return images
+ const bin=new DataView(await file.slice(end,end+8).arrayBuffer())
+ if(bin.getUint32(4,true)!==0x004e4942||end+8+bin.getUint32(0,true)>file.size)throw Error('Missing binary data')
+ for(const entry of data.images){
+  const view=data.bufferViews?.[entry.bufferView]
+  if(!view||view.buffer!==0||entry.uri!==undefined||!['image/png','image/jpeg'].includes(entry.mimeType))throw Error('Only embedded PNG and JPEG images are supported')
+  const offset=view.byteOffset??0,len=view.byteLength
+  if(!Number.isSafeInteger(offset)||offset<0||!Number.isSafeInteger(len)||len<1||offset+len>bin.getUint32(0,true))throw Error('Invalid image range')
+  const start=end+8+offset
+  const bitmap=await createImageBitmap(file.slice(start,start+len,entry.mimeType))
+  images.push([bitmap.width,bitmap.height])
+  bitmap.close()
+ }
+ return images
+}
+let rows=[]
+function draw(){
+ results.replaceChildren()
+ let total=0,bytes=0,count=0
+ for(const row of rows){
+  const details=document.createElement('details'),summary=document.createElement('summary')
+  details.append(summary)
+  results.append(details)
+  if(row.error){summary.textContent=row.name+' · excluded';details.append(row.error);continue}
+  const list=document.createElement('ol')
+  let sum=0
+  for(const dims of row.images){
+   const n=rgba(dims,mips.checked)
+   sum+=n
+   const item=document.createElement('li')
+   item.textContent=dims.join(' × ')+' · '+size(n)
+   list.append(item)
+  }
+  total+=sum
+  bytes+=row.bytes
+  count++
+  summary.textContent=row.name+' · '+size(row.bytes)+' file · '+size(sum)+' textures'
+  details.append(list)
+  if(!row.images.length)details.append('No images in this model.')
+ }
+ output.textContent=rows.length?count+' of '+rows.length+' files included · '+size(bytes)+' on disk · '+size(total)+' textures':'Choose one or more files to start.'
+}
+mips.onchange=draw
+picker.onchange=async()=>{
+ const files=Array.from(picker.files)
+ rows=[]
+ results.replaceChildren()
+ picker.disabled=mips.disabled=true
+ try{
+  for(const file of files){
+   output.textContent='Reading '+file.name
+   try{rows.push({name:file.name,bytes:file.size,images:await inspect(file)})}
+   catch(e){rows.push({name:file.name,error:e.message||'Unreadable file'})}
+  }
+  draw()
+ }finally{picker.disabled=mips.disabled=false}
+}
+</script>
+</html>

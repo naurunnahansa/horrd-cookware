@@ -25,6 +25,8 @@ Both editions contain the same cookware designs. Each ZIP includes one GLB and o
 
 [Compare all 20 models by triangle count and file size](docs/choose-cookware.md) or [download the measurements as CSV](docs/cookware.csv). The worked example fits three pots and pans into a 60,000-triangle budget.
 
+[Estimate GLB texture memory offline](docs/texture-memory.md) with a browser calculator. Switching just the wok, sheet pan and roaster saves an estimated 74.67 MiB with RGBA8 mipmaps across the full set.
+
 [Verify either ZIP](https://github.com/naurunnahansa/horrd-cookware/releases/download/v1.0.0/SHA256SUMS.txt) with `shasum -a 256 filename.zip`. GitHub's automatic source archives contain the three examples below. The full editions are separate release assets.
 
 ![Twenty kitchen models, from the Dutch oven to the tagine, rendered in Blender](docs/horrd-cookware-grid.jpg)
