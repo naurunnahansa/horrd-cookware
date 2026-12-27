@@ -101,6 +101,13 @@ Use a fresh output filename. Add `--proof` at the end for a 600 × 400 test. For
 
 The 40 release files passed the Khronos glTF Validator with no errors or warnings and were imported in Blender 5.3.1. Five copies needed corrections to zero-length tangent vectors. Their manifests record each correction and the original digest. No positions or triangle counts changed.
 
-Horrd produced the models with an AI-assisted workflow. The [models and renders are CC0 1.0](public/ASSETS.txt). Use them in personal and commercial projects without attribution. Optional credit is [Horrd](https://horrd.com/packs/cc0-cookware/).
+Horrd produced the models with an AI-assisted workflow. The [20-model cookware pack](https://horrd.com/packs/cc0-cookware/) uses CC0 1.0. You can use the models in personal and commercial projects without attribution. The [full pack notice](docs/COOKWARE-CC0.txt) matches the root `LICENSE.txt` in all three downloads. The [three-model viewer sample](public/ASSETS.txt) has its own CC0 notice.
+
+To verify a download, compare its SHA-256 with the [real-time and detail checksums](https://github.com/naurunnahansa/horrd-cookware/releases/download/v1.0.0/SHA256SUMS.txt) or the [Blender library checksum](https://github.com/naurunnahansa/horrd-cookware/releases/download/v1.1.0/SHA256SUMS.txt). Then read the notice without opening a 3D file. For example, on macOS run
+
+```sh
+shasum -a 256 horrd-cookware-realtime.zip
+unzip -p horrd-cookware-realtime.zip LICENSE.txt
+```
 
 The example code is [MIT licensed](LICENSE). Three.js retains its [own license](public/THREE-LICENSE.txt). The public asset search API has [separate usage limits](https://horrd.com/developers/). The examples here use local files.
