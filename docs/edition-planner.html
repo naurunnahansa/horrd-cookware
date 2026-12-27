@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Cookware GLB edition planner · Horrd</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;background:#f8f8f5;color:#202220;max-width:920px;margin:auto;padding:5vh 4vw}
+a{color:#28593b}button{border:1px solid #d5d7cf;background:transparent;border-radius:30px;color:inherit;font:inherit}button[aria-pressed=true]{background:#202220;color:white}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-.045em;line-height:1.15}h2{font-size:21px}.fine{font-size:14px}
+#compare-editions{border:1px solid #d5d7cf;border-radius:16px;padding:clamp(14px,2vw,26px);margin:22px 0;background:#fff}
+#compare-editions .modes{display:flex;gap:8px;flex-wrap:wrap}
+#compare-editions button{cursor:pointer;font-size:14px;padding:11px 15px}
+#compare-editions output,#compare-editions .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+#compare-editions output{grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0;font-size:14px;color:#51594f}
+#compare-editions b{display:block;font-size:clamp(18px,2vw,26px);letter-spacing:-.04em;color:#202220;margin-top:6px;font-variant-numeric:tabular-nums}
+#compare-editions details{border-top:1px solid #dedfd8}
+#compare-editions summary{padding:15px 0;cursor:pointer;font-weight:550}
+#compare-editions label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#compare-editions select{font:inherit;padding:9px 6px;border:1px solid #d5d7cf;border-radius:8px;background:white;color:inherit}
+#compare-editions pre{white-space:pre-wrap;line-height:1.5}
+#compare-editions .choices{margin-bottom:20px}
+@media(max-width:760px){#compare-editions output{grid-template-columns:1fr 1fr;gap:16px 8px}#compare-editions .choices{grid-template-columns:1fr}}
+</style></head>
+<body>
+<a href="https://horrd.com/packs/cc0-cookware/">Horrd · 20 CC0 kitchen props</a>
+<h1>Cookware GLB edition planner</h1>
+<p>Pick the files for your scene, then open the file list below. Extract the <a href="https://github.com/naurunnahansa/horrd-cookware/releases/tag/v1.0.0">v1.0.0 ZIPs</a> into separate folders. The filenames match across editions.</p>
+<h2 id="texture-budget">Which GLBs save texture memory?</h2>
+<p>Try a mixed kitchen. Use the real-time wok, sheet pan and roaster with the other 17 models at full detail. Estimated texture memory drops from 295.00 to 220.33 MiB. The other 17 swaps reduce geometry and file size but keep the same image dimensions.</p>
+<div id="compare-editions" hidden>
+<div class="modes"><button data-mode="mixed">Mixed kitchen</button><button data-mode="realtime">All real-time</button><button data-mode="detail">All detail</button><button data-mode="skip">Clear</button></div>
+<output aria-live="polite" aria-atomic="true"><span>Models<b></b></span><span>GLB files<b></b></span><span>Triangles<b></b></span><span>Textures<b></b></span></output>
+<details><summary>Choose individual models</summary><div class="choices"></div></details>
+<details><summary>Files to take from each ZIP</summary><pre></pre></details>
+</div>
+<script>
+// v1.0.0 release files. Values are GLB bytes, triangles and RGBA8 bytes with full mipmaps.
+const models=[
+  {"name": "Dutch oven", "file": "models/dutch-oven.glb", "realtime": [4207448, 21542, 16777212], "detail": [5174188, 51304, 16777212]},
+  {"name": "Cast iron skillet", "file": "models/cast-iron-skillet.glb", "realtime": [5711024, 31556, 16777212], "detail": [7020684, 75136, 16777212]},
+  {"name": "Steel saucepan", "file": "models/steel-saucepan.glb", "realtime": [1998364, 15685, 5592408], "detail": [2690304, 37362, 5592408]},
+  {"name": "Stock pot", "file": "models/stock-pot.glb", "realtime": [2915216, 25951, 8388612], "detail": [4113896, 61824, 8388612]},
+  {"name": "Copper saut\u00e9 pan", "file": "models/copper-saute-pan.glb", "realtime": [7374884, 18191, 28311480], "detail": [8136432, 43328, 28311480]},
+  {"name": "Wok", "file": "models/wok.glb", "realtime": [10246108, 30579, 33554424], "detail": [14856376, 72820, 83886072]},
+  {"name": "Griddle", "file": "models/griddle.glb", "realtime": [1573132, 8646, 4194300], "detail": [1949716, 20588, 4194300]},
+  {"name": "Roaster", "file": "models/roaster.glb", "realtime": [2034228, 22161, 5592404], "detail": [4314372, 52796, 12582904]},
+  {"name": "Steamer basket", "file": "models/steamer-basket.glb", "realtime": [3989424, 42413, 4194300], "detail": [5677116, 101152, 4194300]},
+  {"name": "Colander", "file": "models/colander.glb", "realtime": [3051256, 45742, 4194300], "detail": [4552332, 108936, 4194300]},
+  {"name": "Mixing bowl nest", "file": "models/mixing-bowl-nest.glb", "realtime": [6637340, 59866, 16777212], "detail": [9118536, 142548, 16777212]},
+  {"name": "Glass baking dish", "file": "models/glass-baking-dish.glb", "realtime": [1001828, 23948, 1398100], "detail": [2059832, 57020, 1398100]},
+  {"name": "Pie dish", "file": "models/pie-dish.glb", "realtime": [4265740, 39828, 16777212], "detail": [5926472, 94836, 16777212]},
+  {"name": "Loaf tin", "file": "models/loaf-tin.glb", "realtime": [2223388, 18910, 4194300], "detail": [3458084, 45024, 4194300]},
+  {"name": "Muffin tray", "file": "models/muffin-tray.glb", "realtime": [2405572, 29934, 4194300], "detail": [3597408, 71272, 4194300]},
+  {"name": "Sheet pan", "file": "models/sheet-pan.glb", "realtime": [5023796, 11182, 16777212], "detail": [11512760, 26628, 37748712]},
+  {"name": "Cake tin", "file": "models/cake-tin.glb", "realtime": [2017464, 27833, 4194300], "detail": [3206220, 66294, 4194300]},
+  {"name": "Cooling rack", "file": "models/cooling-rack.glb", "realtime": [1594004, 16387, 4194300], "detail": [1974164, 32092, 4194300]},
+  {"name": "Splatter guard", "file": "models/splatter-guard.glb", "realtime": [1680960, 18923, 1398100], "detail": [2021368, 29216, 1398100]},
+  {"name": "Tagine", "file": "models/tagine.glb", "realtime": [9985604, 18471, 33554424], "detail": [10782152, 43986, 33554424]}
+]
+
+function preset(mode){
+  return models.map(m=>mode==='mixed'?(m.realtime[2]<m.detail[2]?'realtime':'detail'):mode)
+}
+
+function selection(choices){
+  const files=[]
+  let bytes=0,triangles=0,textures=0
+  for(const [i,m] of models.entries()){
+    const edition=choices[i]
+    if(edition==='skip')continue
+    const [size,faces,memory]=m[edition]
+    bytes+=size
+    triangles+=faces
+    textures+=memory
+    files.push({edition,file:m.file})
+  }
+  return {bytes,triangles,textures,files}
+}
+
+
+const panel=document.querySelector('#compare-editions')
+const list=panel.querySelector('.choices')
+const presets=panel.querySelectorAll('button[data-mode]')
+const controls=models.map(model=>{
+  const label=document.createElement('label')
+  const select=document.createElement('select')
+  select.add(new Option('Real-time','realtime'))
+  select.add(new Option('Detail','detail'))
+  select.add(new Option('Skip','skip'))
+  label.append(model.name,select)
+  list.append(label)
+  return select
+})
+const mib=n=>(n/1048576).toFixed(2)+' MiB'
+function update(){
+  const choices=controls.map(c=>c.value)
+  const {bytes,triangles,textures,files}=selection(choices)
+  for(const button of presets){
+    const active=preset(button.dataset.mode).every((v,i)=>choices[i]===v)
+    button.setAttribute('aria-pressed',String(active))
+  }
+  const stats=[files.length+' / 20',mib(bytes),triangles.toLocaleString('en-US'),mib(textures)]
+  panel.querySelectorAll('output b').forEach((b,i)=>b.textContent=stats[i])
+  const lines=[]
+  for(const [edition,title] of [['realtime','Real-time'],['detail','Detail']]){
+    const names=files.filter(f=>f.edition===edition).map(f=>f.file)
+    if(names.length)lines.push(title+' ZIP',...names,'')
+  }
+  panel.querySelector('pre').textContent=lines.join('\n').trim()||'Select at least one model.'
+}
+function choose(mode){
+  preset(mode).forEach((v,i)=>controls[i].value=v)
+  update()
+}
+list.addEventListener('change',update)
+for(const button of presets)button.addEventListener('click',()=>choose(button.dataset.mode))
+choose('mixed')
+panel.hidden=false
+</script>
+<p class="fine">Totals use unpacked GLBs. The estimate counts each embedded image once at four bytes per pixel with full mipmaps. Actual GPU memory depends on your renderer. <a href="https://github.com/naurunnahansa/horrd-cookware/blob/main/docs/texture-memory.md">Check your own GLBs offline</a> or <a href="https://horrd.com/guides/game-asset-budget/">plan a scene budget</a>.</p>
+</body></html>

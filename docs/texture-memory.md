@@ -12,6 +12,8 @@ The calculator reads embedded PNG and JPEG images locally. A file with an unsupp
 
 ## A kitchen scene with a 224 MiB texture budget
 
+Try the [offline edition planner](edition-planner.html). Download the raw HTML and open it locally. Start with **Mixed kitchen** and change the wok to **Detail** to see the texture estimate exceed 224 MiB. You can test the choices without downloading any models.
+
 Suppose you want detailed silhouettes but have 224 MiB for these models’ textures. Keep the detailed geometry for 17 models and use the real-time versions of the three below. That leaves about 3.7 MiB in this estimate, so measure the scene on your target device before relying on that margin.
 
 | Model | Detail with mipmaps | Real-time with mipmaps | Estimated saving |
