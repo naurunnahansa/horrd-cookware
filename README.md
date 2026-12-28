@@ -31,6 +31,8 @@ Both editions contain the same cookware designs. Each ZIP includes one GLB and o
 
 [Estimate GLB texture memory offline](docs/texture-memory.md) with a browser calculator. Switching just the wok, sheet pan and roaster saves an estimated 74.67 MiB with RGBA8 mipmaps across the full set.
 
+[Can you fit the GLB into 5 MB?](docs/texture-memory.md#can-i-get-a-glb-under-5-mb-by-reducing-triangles) The real-time sheet pan misses by 23,796 bytes. The tagine has over 9 MB of images alone. Try the [local GLB counter](https://naurunnahansa.github.io/horrd-plugin/glb-counter/) with your own files or compare image data with the included Python script.
+
 [Verify either ZIP](https://github.com/naurunnahansa/horrd-cookware/releases/download/v1.0.0/SHA256SUMS.txt) with `shasum -a 256 filename.zip`. GitHub's automatic source archives contain the three examples below. The full editions are separate release assets.
 
 ![Twenty kitchen models, from the Dutch oven to the tagine, rendered in Blender](docs/horrd-cookware-grid.jpg)
