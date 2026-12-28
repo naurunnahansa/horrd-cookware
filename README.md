@@ -39,6 +39,19 @@ Both editions contain the same cookware designs. Each ZIP includes one GLB and o
 
 Each item is framed independently. Read the manifest for actual dimensions or [render this comparison yourself](#render-the-full-set).
 
+### Can a frying pan and mixing bowls fit under 100,000 triangles?
+
+Yes. Choose the real-time editions of the [cast iron frying pan](https://horrd.com/asset/universal-home-362-collection9-cc0) and [nested mixing bowls](https://horrd.com/asset/universal-home-371-collection9-cc0). In the real-time ZIP, extract `models/cast-iron-skillet.glb` and `models/mixing-bowl-nest.glb`. The pair leaves 8,578 triangles for other props.
+
+| Skillet | Bowls | Triangles | Combined GLB bytes |
+| --- | --- | ---: | ---: |
+| Real-time | Real-time | 91,422 | 12,348,364 |
+| Detail | Real-time | 135,002 | 13,658,024 |
+| Real-time | Detail | 174,104 | 14,829,560 |
+| Detail | Detail | 217,684 | 16,139,220 |
+
+If the mixing bowls are in the background, start there when simplifying the scene. Switching the bowls to real-time saves 82,682 triangles, almost twice the saving from switching the skillet. The totals count one copy of each model and the extracted files before compression.
+
 ## Extract selected GLB models from the cookware ZIPs
 
 The two editions use identical filenames. To combine them without overwriting a model, use the [offline planner](docs/edition-planner.html) and [extract.py](docs/extract.py) with Python 3.9 or newer. Download both files with GitHub’s **Download raw file** button.
