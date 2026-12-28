@@ -90,6 +90,36 @@ setLid(0.5) // raise the assembly 55 mm
 
 [The viewer](src/viewer.js) also computes a bounding box, places the lowest vertex on the floor and frames the object without scaling it. [The lift helper](src/model-utils.js) accepts multiple travel distances for nested designs. Try changing the bowl offsets in [models.json](src/models.json).
 
+### How far should a GLB lid lift before sliding sideways?
+
+The stock pot needs about 17 mm of lift to leave a 10 mm gap above the highest fixed part. The tagine needs about 24 mm. Measuring from the visible rim can miss a raised handle or a recessed edge on the lid.
+
+| CC0 model and editable source | GLB filename | Real-time lift | Detail lift |
+| --- | --- | ---: | ---: |
+| [Dutch oven](https://horrd.com/asset/universal-home-361-collection9-cc0) | `dutch-oven.glb` | 15.57 mm | 15.50 mm |
+| [Stock pot](https://horrd.com/asset/universal-home-364-collection9-cc0) | `stock-pot.glb` | 16.80 mm | 16.80 mm |
+| [Roaster](https://horrd.com/asset/universal-home-368-collection9-cc0) | `roaster.glb` | 16.40 mm | 16.40 mm |
+| [Tagine](https://horrd.com/asset/universal-home-380-collection9-cc0) | `tagine.glb` | 23.98 mm | 23.96 mm |
+
+These are rounded values for the v1.0.0 ZIPs. The [Three.js helper](src/lid-clearance.js) uses unrounded vertex bounds. It measures the two groups once, so a slider can update the position without scanning the geometry on every frame.
+
+To try this in the Vite project, copy `models/stock-pot.glb` from either ZIP into `public/models/`. Use this code in a module inside `src/` with your existing Three.js scene. Call `planLid` once before placing the pot.
+
+```js
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { planLid } from './lid-clearance.js'
+
+const { scene: pot } = await new GLTFLoader().loadAsync('./models/stock-pot.glb')
+const { lid, travelMm, setLift } = planLid(pot, 'stock-pot', 10)
+scene.add(pot)
+const closedX = lid.position.x
+setLift(1)
+lid.position.x = closedX + 0.35
+console.log(travelMm.toFixed(2)) // 16.80
+```
+
+To close it, restore `lid.position.x = closedX` before calling `setLift(0)`. The gap assumes the original scale and an upright lift. The calculation only checks the pot itself. Leave room for nearby shelves and other props.
+
 ## Rebuild the Blender still life
 
 Start from the repository root with Blender 5.3 on your path. Choose unused output filenames. The script starts in a separate background process, imports only the bundled example meshes and builds the set and lights with Blender primitives.
