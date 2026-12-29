@@ -26,7 +26,7 @@ In the Asset Browser, choose **Horrd Cookware** and look for **Dutch oven** in *
 
 **Download size.** The catalog and all previews total about 279 KB. The first import fetches one 95.2 MB file containing all 20 collections. Further imports can use the cached file. If you need just a single prop, the [Horrd cookware collection](https://horrd.com/packs/cc0-cookware/) has individual model pages and GLB options.
 
-GitHub hosts the index, previews and scene. We verified the published files against their SHA-256 hashes. Blender’s 5.3 archive validator accepted the extension. Its HTTP client retrieved the catalog and a sample preview. Installation and online import in the desktop interface still need testing. For the tested local workflow, use the [offline ZIP](https://github.com/naurunnahansa/horrd-cookware/releases/tag/v1.1.0).
+GitHub hosts the index, previews and scene. We verified the published files against their SHA-256 hashes. In a clean Blender 5.3.1 profile, we installed the extension in background mode and used Blender’s downloader to fetch the catalog and scene from GitHub. We appended all 20 collections, saved the test scene and reopened it with 65 packed textures and no linked libraries. The Dutch oven measured 333.2 mm across. We have yet to test drag and drop in the desktop interface. For the tested local workflow, use the [offline ZIP](https://github.com/naurunnahansa/horrd-cookware/releases/tag/v1.1.0).
 
 ## Use one item
 
