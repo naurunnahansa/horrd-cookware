@@ -80,11 +80,25 @@ npm run dev
 
 Open the local address shown by Vite. Select a piece, drag to orbit, scroll or pinch to zoom, and try the slider. The page loads Three.js and the chosen preview on demand. Preview GLBs in `public/previews/` use JPEG textures up to 512 pixels across, with the same mesh and moving parts. The download buttons and Blender example use the full textures in `public/models/`. To deploy a copy under a subdirectory, run `npm run build` and serve the resulting `dist/` folder.
 
-| Example and editable Blender source | Size in mm (W × D × H) | Triangles | GLB |
+| Model page | Size in mm (W × D × H) | Studio triangles | Studio GLB |
 | --- | --- | ---: | ---: |
 | [Dutch oven](https://horrd.com/asset/universal-home-361-collection9-cc0) | 333 × 260 × 155 | 21,542 | 4.2 MB |
 | [Mixing bowls](https://horrd.com/asset/universal-home-371-collection9-cc0) | 304 × 260 × 123 | 59,866 | 6.6 MB |
 | [Tagine](https://horrd.com/asset/universal-home-380-collection9-cc0) | 362 × 300 × 234 | 18,471 | 10.0 MB |
+
+### Which GLB should I import into Blender?
+
+On each of the three model pages above, **GLB** gives you the detailed mesh. Choose **Source ZIP** for the editable Blender scene (`scene.blend`) and the lighter mesh (`game.glb`). The three files in this repository’s `public/models/` match those lighter GLBs byte for byte.
+
+| Prop | Standalone GLB triangles | ZIP · game.glb triangles | Download size reduction for the GLB alone |
+| --- | ---: | ---: | ---: |
+| Dutch oven | 51,304 | 21,542 | 18.7% |
+| Mixing bowls | 142,548 | 59,866 | 27.2% |
+| Tagine | 43,986 | 18,471 | 7.4% |
+
+All three lighter meshes use about **58% fewer triangles**. Why does the tagine save only 7.4% in file size? Its six embedded images are unchanged. We compared the SHA-256 hashes of the image data in each pair. The oven and bowls also keep all three of their original images apiece. The percentages compare individual GLB files, excluding the rest of the ZIP.
+
+For a scale check, import the [Dutch oven](https://horrd.com/asset/universal-home-361-collection9-cc0) into a metric Blender scene. Measure the closed pot across both handles, front to back and from base to knob. Expect roughly **333 × 260 × 155 mm** for the detailed model. When checking the editable scene, select just the pot and lid assemblies. The studio backdrop will throw off your measurement.
 
 ### Move a lid without separating its hardware
 
